@@ -120,3 +120,1268 @@
     .team-card {
       padding: clamp(0.95rem, 2vw, 1.85rem);
       min-height: clamp(118px, 19vh, 230px);
+    }
+
+    .team-name-text { font-size: clamp(1.15rem, 2.1vw, 1.95rem); }
+    .team-score-text { font-size: clamp(1.65rem, 3.4vw, 3.15rem); line-height: 1; }
+
+    /* 라운드 종료 / 최종 순위 화면 반응형 */
+    .result-card {
+      width: 100%;
+      max-width: 960px;
+      padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.2rem, 4vw, 3.75rem);
+    }
+
+    .awards-card {
+      width: 100%;
+      max-width: 1120px;
+      padding: clamp(1.5rem, 3.6vw, 3.25rem) clamp(1.1rem, 3.5vw, 3.25rem);
+    }
+
+    /* 세로 모드 (Portrait) 기본 레이아웃 */
+    #app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    #timer-panel { width: 100%; flex-shrink: 0; }
+    #slide-stage {
+      flex: 1 1 0%;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #action-panel { width: 100%; flex-shrink: 0; }
+
+    .word-stage-card {
+      width: 100%;
+      height: 100%;
+      max-width: 1520px;
+      max-height: 78dvh;
+      padding: clamp(1rem, 3vw, 3rem) clamp(1.25rem, 4vw, 4rem);
+    }
+
+    /* 가로 모드 (Landscape): 우측 가변 사이드바 배치 */
+    @media (orientation: landscape) {
+      #app-shell.game-active {
+        display: grid;
+        grid-template-columns: 1fr var(--sidebar-w);
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+          "stage timer"
+          "stage actions";
+      }
+
+      #app-shell.game-active #slide-stage { grid-area: stage; height: 100%; }
+
+      #app-shell.game-active #timer-panel {
+        grid-area: timer;
+        height: auto;
+        border-bottom: none;
+        border-left: 1px solid rgba(251, 191, 36, 0.22);
+        padding: clamp(0.6rem, 1.5vh, 1.25rem) clamp(0.65rem, 1.2vw, 1.15rem);
+      }
+
+      #app-shell.game-active #timer-inner {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: clamp(0.45rem, 1.2vh, 0.85rem) !important;
+      }
+
+      #app-shell.game-active #team-status-row {
+        width: 100% !important;
+        justify-content: space-between !important;
+        flex-wrap: wrap;
+      }
+
+      #app-shell.game-active #timer-top-row {
+        justify-content: space-between !important;
+        width: 100% !important;
+      }
+
+      #app-shell.game-active #timer-display {
+        font-size: clamp(1.5rem, 3vw, 2.5rem) !important;
+        text-align: left !important;
+      }
+
+      #app-shell.game-active #timer-presets {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0.25rem !important;
+        width: 100% !important;
+      }
+
+      #app-shell.game-active #timer-presets button {
+        padding: clamp(0.35rem, 0.8vh, 0.55rem) 0.1rem !important;
+        font-size: clamp(0.72rem, 1vw, 0.88rem) !important;
+      }
+
+      #app-shell.game-active #action-panel {
+        grid-area: actions;
+        height: 100%;
+        border-top: none;
+        border-left: 1px solid rgba(251, 191, 36, 0.22);
+        padding: clamp(0.45rem, 1.2vh, 1rem) clamp(0.65rem, 1.2vw, 1.15rem) clamp(0.65rem, 1.5vh, 1.25rem);
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        gap: clamp(0.5rem, 1.2vh, 0.9rem) !important;
+      }
+
+      #app-shell.game-active #action-panel button {
+        width: 100% !important;
+        flex: 1 1 0% !important;
+        flex-direction: column !important;
+        gap: 0.25rem !important;
+        padding: 0.5rem !important;
+      }
+
+      #app-shell.game-active #btn-correct { order: 1; }
+      #app-shell.game-active #btn-pass { order: 2; }
+
+      #app-shell.game-active ~ #nav-next {
+        right: calc(var(--sidebar-w) + clamp(0.5rem, 1.2vw, 1.25rem)) !important;
+      }
+    }
+
+    /* 낮은 높이 스마트폰 가로 모드 최적화 */
+    @media (orientation: landscape) and (max-height: 480px) {
+      :root { --sidebar-w: 172px; }
+      .cover-card { min-height: auto; padding: 0.85rem 1.15rem; gap: 0.5rem; }
+      .team-card { min-height: 92px; padding: 0.65rem 0.8rem; }
+      #app-shell.game-active #timer-panel { padding: 0.4rem 0.5rem 0.25rem 0.5rem; }
+      #app-shell.game-active #timer-display { font-size: 1.45rem !important; }
+      #app-shell.game-active #timer-toggle-btn { padding: 0.25rem 0.55rem !important; font-size: 0.78rem !important; }
+      #app-shell.game-active #action-panel { padding: 0.25rem 0.5rem 0.4rem 0.5rem; gap: 0.35rem !important; }
+    }
+
+    .slide-enter { animation: slideFade 0.16s ease-out; }
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d1a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+  </style>
+</head>
+<body class="party-bg text-slate-100">
+
+  <!-- 밤하늘 별빛 보케 레이어 -->
+  <div id="bokeh-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- 송년회 축하 컨페티 캔버스 -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <div id="app-shell" class="relative z-10">
+    <!-- 1. 타이머 & 현재 플레이 팀 컨트롤 영역 (게임 진행 중에만 표시) -->
+    <section id="timer-panel" class="hidden bg-slate-950/85 backdrop-blur-md border-b border-amber-500/20 px-3.5 py-2 sm:px-6 sm:py-2.5 z-20">
+      <div id="timer-inner" class="w-full max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
+        <!-- 현재 도전 팀 배지 & 팀 변경(표지로 이동) -->
+        <div id="team-status-row" class="flex items-center gap-1.5 sm:gap-2">
+          <span id="active-team-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black text-xs sm:text-sm">
+            🏆 1팀
+          </span>
+          <button onclick="returnToTeamSelect()" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
+            팀 변경
+          </button>
+          <button onclick="toggleFullscreen()" title="전체화면 전환 (F)" class="fs-toggle-btn p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs transition active:scale-95">
+            ⛶
+          </button>
+          <button onclick="toggleMute()" id="mute-btn" title="효과음 켜기/끄기" class="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs transition">
+            🔊
+          </button>
+        </div>
+
+        <!-- 시간 표시 및 시작/정지 -->
+        <div id="timer-top-row" class="flex items-center gap-2 sm:gap-3">
+          <div id="timer-display" onclick="resetTimer()" title="클릭 시 타이머 초기화" class="font-num text-2xl sm:text-3xl font-black text-amber-400 tracking-tight cursor-pointer">
+            03:00
+          </div>
+          <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-sm sm:text-base font-black transition shadow-sm">
+            시작
+          </button>
+        </div>
+
+        <!-- 제한시간 선택 (60초 / 90초 / 3분) -->
+        <div id="timer-presets" class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-amber-500/20">
+          <button onclick="setTimer(60)" id="preset-60" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-xs sm:text-sm font-bold transition">
+            60초
+          </button>
+          <button onclick="setTimer(90)" id="preset-90" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-xs sm:text-sm font-bold transition">
+            90초
+          </button>
+          <button onclick="setTimer(180)" id="preset-180" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-bold transition">
+            3분
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 메인 슬라이드 무대 (표지 / 준비 / 본게임 제시어 / 라운드 종료 / 최종 순위) -->
+    <main id="slide-stage" class="relative"></main>
+
+    <!-- 3. 정답 / 패스 컨트롤 영역 (게임 진행 중에만 표시) -->
+    <section id="action-panel" class="hidden bg-slate-950/85 backdrop-blur-md border-t border-amber-500/20 px-3.5 py-2.5 sm:px-6 sm:py-3 flex items-center gap-3 z-20">
+      <button id="btn-pass" onclick="recordPass()" class="flex-1 py-3.5 sm:py-4 px-4 rounded-2xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-lg shadow-rose-950/60 transition">
+        <span>패스</span>
+        <span id="pass-count" class="font-num text-sm sm:text-lg bg-rose-950/70 px-2.5 py-0.5 rounded-xl">0</span>
+      </button>
+      <button id="btn-correct" onclick="recordCorrect()" class="flex-1 py-3.5 sm:py-4 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:brightness-110 active:scale-95 text-slate-950 font-black text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-lg shadow-amber-950/50 transition">
+        <span>정답</span>
+        <span id="correct-count" class="font-num text-sm sm:text-lg bg-slate-950/20 text-slate-950 px-2.5 py-0.5 rounded-xl font-black">0</span>
+      </button>
+    </section>
+  </div>
+
+  <!-- 좌우 슬라이드 이동 화살표 (본게임 중 수동 이동) -->
+  <button onclick="prevSlide()" id="nav-prev" class="hidden fixed left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-slate-900/60 hover:bg-slate-800/90 border border-amber-500/25 text-amber-200/80 hover:text-amber-300 flex items-center justify-center transition active:scale-90 z-10" title="이전 제시어 (←)">
+    <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+  </button>
+  <button onclick="nextSlide()" id="nav-next" class="hidden fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-slate-900/60 hover:bg-slate-800/90 border border-amber-500/25 text-amber-200/80 hover:text-amber-300 flex items-center justify-center transition active:scale-90 z-10" title="다음 제시어 (→)">
+    <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+  </button>
+
+  <!-- 진행자용 전체 제시어 목록 모달 -->
+  <div id="list-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2.5 sm:p-5">
+    <div class="bg-slate-900 border border-amber-500/30 text-slate-100 w-full max-w-[1440px] h-[90dvh] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-slate-950 border-b border-amber-500/20 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold text-amber-400">2026 미래교실사업본부 송년회 · 진행자용 전체 목록</span>
+          <h2 class="text-xl sm:text-2xl font-black">제시어 목록 (01 ~ 120)</h2>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button onclick="filterList('ALL')" id="filter-ALL" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs sm:text-sm font-black transition">전체</button>
+          <button onclick="filterList('하')" id="filter-하" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs sm:text-sm font-bold transition">하</button>
+          <button onclick="filterList('중')" id="filter-중" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs sm:text-sm font-bold transition">중</button>
+          <button onclick="filterList('상')" id="filter-상" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs sm:text-sm font-bold transition">상</button>
+          <button onclick="toggleListModal(false)" class="ml-2 p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition" title="닫기">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5">
+        <div id="word-list-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 커스텀 확인/알림 모달 -->
+  <div id="custom-dialog" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="gala-card w-full max-w-md rounded-3xl p-6 text-center">
+      <h3 id="dialog-title" class="text-xl font-black text-amber-300 mb-2">안내</h3>
+      <p id="dialog-message" class="text-slate-200 text-sm sm:text-base mb-6 leading-relaxed"></p>
+      <div id="dialog-buttons" class="flex items-center justify-center gap-3"></div>
+    </div>
+  </div>
+
+  <!-- 팀 이름 수정 모달 -->
+  <div id="edit-team-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="gala-card w-full max-w-sm rounded-3xl p-6 text-center">
+      <h3 class="text-xl font-black text-amber-300 mb-2">팀 이름 변경</h3>
+      <p class="text-slate-400 text-xs sm:text-sm mb-4">새로운 팀 이름을 입력해 주세요.</p>
+      <input id="team-name-input" type="text" maxlength="14" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-amber-400/50 text-white text-center text-lg font-black focus:outline-none focus:border-amber-400 mb-5" />
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeEditTeamModal()" class="flex-1 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">취소</button>
+        <button onclick="saveTeamName()" class="flex-1 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 120문제 전체 데이터
+    // ==========================================
+    const QUIZ_DATA = [
+      { id: 1, word: "원숭이", level: "하" },
+      { id: 2, word: "전자칠판 터치", level: "하" },
+      { id: 3, word: "자전거 타기", level: "중" },
+      { id: 4, word: "수박 먹기", level: "하" },
+      { id: 5, word: "동상이몽", level: "상" },
+      { id: 6, word: "양치질", level: "하" },
+      { id: 7, word: "VR 고글 체험", level: "중" },
+      { id: 8, word: "눈사람 만들기", level: "중" },
+      { id: 9, word: "스마트폰 셀카", level: "하" },
+      { id: 10, word: "금상첨화", level: "상" },
+      { id: 11, word: "펭귄", level: "하" },
+      { id: 12, word: "라면 끓이기", level: "하" },
+      { id: 13, word: "스케이트보드", level: "중" },
+      { id: 14, word: "디지털 교과서", level: "하" },
+      { id: 15, word: "엎질러진 물", level: "상" },
+      { id: 16, word: "낚시하기", level: "하" },
+      { id: 17, word: "마술사", level: "중" },
+      { id: 18, word: "샴페인 터뜨리기", level: "중" },
+      { id: 19, word: "코끼리", level: "하" },
+      { id: 20, word: "원어민 영어 수업", level: "상" },
+      { id: 21, word: "줄넘기", level: "하" },
+      { id: 22, word: "개구리", level: "하" },
+      { id: 23, word: "파리 잡기", level: "중" },
+      { id: 24, word: "발레리나", level: "중" },
+      { id: 25, word: "그림의 떡", level: "상" },
+      { id: 26, word: "권투 선수", level: "하" },
+      { id: 27, word: "우산 쓰기", level: "하" },
+      { id: 28, word: "암벽 등반", level: "중" },
+      { id: 29, word: "지하철 만원", level: "중" },
+      { id: 30, word: "데자뷰", level: "상" },
+      { id: 31, word: "캥거루", level: "하" },
+      { id: 32, word: "기타 연주", level: "하" },
+      { id: 33, word: "줄타기", level: "중" },
+      { id: 34, word: "미용사", level: "하" },
+      { id: 35, word: "설상가상", level: "상" },
+      { id: 36, word: "골프 스윙", level: "하" },
+      { id: 37, word: "도둑질", level: "중" },
+      { id: 38, word: "롤러코스터", level: "중" },
+      { id: 39, word: "모기 잡기", level: "하" },
+      { id: 40, word: "AI 인공지능", level: "상" },
+      { id: 41, word: "토끼", level: "하" },
+      { id: 42, word: "빨래 널기", level: "하" },
+      { id: 43, word: "피겨 스케이팅", level: "중" },
+      { id: 44, word: "지휘자", level: "하" },
+      { id: 45, word: "식은 죽 먹기", level: "상" },
+      { id: 46, word: "수영하기", level: "하" },
+      { id: 47, word: "사진작가", level: "중" },
+      { id: 48, word: "송년회 건배사", level: "중" },
+      { id: 49, word: "기린", level: "하" },
+      { id: 50, word: "결정장애", level: "상" },
+      { id: 51, word: "양궁", level: "하" },
+      { id: 52, word: "치과 의사", level: "하" },
+      { id: 53, word: "서핑", level: "중" },
+      { id: 54, word: "매운 떡볶이", level: "하" },
+      { id: 55, word: "오리발 내밀기", level: "상" },
+      { id: 56, word: "요가", level: "하" },
+      { id: 57, word: "좀비", level: "중" },
+      { id: 58, word: "이삿짐 나르기", level: "중" },
+      { id: 59, word: "바이올린", level: "하" },
+      { id: 60, word: "이심전심", level: "상" },
+      { id: 61, word: "볼링", level: "하" },
+      { id: 62, word: "뱀", level: "하" },
+      { id: 63, word: "도자기 빚기", level: "중" },
+      { id: 64, word: "우주 유영", level: "중" },
+      { id: 65, word: "눈 가리고 아웅", level: "상" },
+      { id: 66, word: "태권도", level: "하" },
+      { id: 67, word: "드럼 연주", level: "하" },
+      { id: 68, word: "번지점프", level: "중" },
+      { id: 69, word: "바리스타", level: "중" },
+      { id: 70, word: "월요병", level: "상" },
+      { id: 71, word: "사자", level: "하" },
+      { id: 72, word: "햄버거 먹기", level: "하" },
+      { id: 73, word: "펜싱", level: "중" },
+      { id: 74, word: "경찰관", level: "하" },
+      { id: 75, word: "누워서 떡 먹기", level: "상" },
+      { id: 76, word: "역도", level: "하" },
+      { id: 77, word: "외줄타기", level: "중" },
+      { id: 78, word: "낚시 월척", level: "중" },
+      { id: 79, word: "타조", level: "하" },
+      { id: 80, word: "칼퇴근 눈치작전", level: "상" },
+      { id: 81, word: "꽃게", level: "하" },
+      { id: 82, word: "제빵사", level: "하" },
+      { id: 83, word: "스키 점프", level: "중" },
+      { id: 84, word: "레몬 먹기", level: "하" },
+      { id: 85, word: "자화자찬", level: "상" },
+      { id: 86, word: "테니스", level: "하" },
+      { id: 87, word: "미라", level: "중" },
+      { id: 88, word: "무거운 짐 들기", level: "중" },
+      { id: 89, word: "하프 연주", level: "하" },
+      { id: 90, word: "일석이조", level: "상" },
+      { id: 91, word: "돌고래", level: "하" },
+      { id: 92, word: "세수하기", level: "하" },
+      { id: 93, word: "리듬체조", level: "중" },
+      { id: 94, word: "요리사", level: "하" },
+      { id: 95, word: "식곤증", level: "상" },
+      { id: 96, word: "축구 골키퍼", level: "하" },
+      { id: 97, word: "로데오", level: "중" },
+      { id: 98, word: "유리창 닦기", level: "중" },
+      { id: 99, word: "악어", level: "하" },
+      { id: 100, word: "연말 시상식 소감", level: "상" },
+      { id: 101, word: "다람쥐", level: "하" },
+      { id: 102, word: "간호사", level: "하" },
+      { id: 103, word: "승마", level: "중" },
+      { id: 104, word: "아이스크림 핥기", level: "하" },
+      { id: 105, word: "동문서답", level: "상" },
+      { id: 106, word: "농구 덩크슛", level: "하" },
+      { id: 107, word: "마임 (벽 짚기)", level: "중" },
+      { id: 108, word: "지진 대피", level: "중" },
+      { id: 109, word: "트럼펫", level: "하" },
+      { id: 110, word: "유유상종", level: "상" },
+      { id: 111, word: "공작새", level: "하" },
+      { id: 112, word: "청소기 돌리기", level: "하" },
+      { id: 113, word: "싱크로나이즈", level: "중" },
+      { id: 114, word: "판사", level: "하" },
+      { id: 115, word: "새옹지마", level: "상" },
+      { id: 116, word: "야구 타자", level: "하" },
+      { id: 117, word: "서커스 곡예", level: "중" },
+      { id: 118, word: "태풍 뚫고 걷기", level: "중" },
+      { id: 119, word: "나무늘보", level: "하" },
+      { id: 120, word: "유종의 미", level: "상" }
+    ];
+
+    // ==========================================
+    // 2. 4개 팀 및 게임 상태 관리
+    // ==========================================
+    let teams = [
+      { id: 0, name: "1팀", score: 0, passes: 0, status: "대기중" },
+      { id: 1, name: "2팀", score: 0, passes: 0, status: "대기중" },
+      { id: 2, name: "3팀", score: 0, passes: 0, status: "대기중" },
+      { id: 3, name: "4팀", score: 0, passes: 0, status: "대기중" }
+    ];
+
+    // screenMode: 'COVER' | 'READY' | 'GAME' | 'ROUND_END' | 'AWARDS'
+    let screenMode = 'COVER';
+    let activeTeamId = 0;
+    let nextUnplayedWordIndex = 1;
+    let currentWordIndex = 1;
+    let roundEarnedScore = 0;
+    let roundEarnedPasses = 0;
+
+    let defaultDuration = 180;
+    let remainingSeconds = 180;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let isMuted = false;
+
+    // ==========================================
+    // 3. 전체화면 전환 기능 (주소창 숨기기)
+    // ==========================================
+    function isFullscreenActive() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function updateFullscreenButtons() {
+      const active = isFullscreenActive();
+      document.querySelectorAll('.fs-toggle-btn').forEach(btn => {
+        if (btn.dataset.type === 'text') {
+          btn.textContent = active ? '✕ 전체화면 해제' : '⛶ 전체화면';
+        } else {
+          btn.textContent = active ? '✕' : '⛶';
+          btn.title = active ? '전체화면 해제 (F)' : '전체화면 전환 (F)';
+        }
+      });
+    }
+
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      if (!isFullscreenActive()) {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) {
+          req.call(el).catch(() => {
+            showAlertDialog("전체화면 안내", "현재 브라우저에서 전체화면이 차단되었습니다. 브라우저 메뉴의 '전체화면' 또는 '홈 화면에 추가'를 이용해 주세요.");
+          });
+        } else {
+          showAlertDialog("전체화면 안내", "iOS Safari 등 일부 모바일 브라우저에서는 자동 전체화면을 지원하지 않습니다. 공유(↑) 버튼 → '홈 화면에 추가'를 이용하시면 주소창 없이 실행됩니다.");
+        }
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(document).catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', updateFullscreenButtons);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenButtons);
+
+    // ==========================================
+    // 4. 송년회 밤하늘 보케 & 축하 컨페티 효과
+    // ==========================================
+    function initBokeh() {
+      const layer = document.getElementById('bokeh-layer');
+      if (!layer) return;
+      let html = '';
+      for (let i = 0; i < 28; i++) {
+        const size = 6 + Math.random() * 18;
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        const dur = (3 + Math.random() * 4).toFixed(1);
+        const delay = (Math.random() * 4).toFixed(1);
+        html += `<div class="star-bokeh" style="width:${size}px;height:${size}px;left:${left}%;top:${top}%;--dur:${dur}s;--delay:${delay}s;"></div>`;
+      }
+      layer.innerHTML = html;
+    }
+
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti(count = 50) {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FEF08A', '#FDE68A', '#F59E0B', '#FBBF24', '#FDA4AF', '#F472B6', '#FFFFFF'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: canvas.width * (0.15 + Math.random() * 0.7),
+          y: canvas.height * 0.4,
+          vx: (Math.random() - 0.5) * 15,
+          vy: (Math.random() - 0.88) * 16,
+          size: 5 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+          alpha: 1
+        });
+      }
+
+      if (!confettiAnimId) {
+        const renderConfetti = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiParticles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.38;
+            p.rot += p.vRot;
+            p.alpha -= 0.014;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          });
+          confettiParticles = confettiParticles.filter(p => p.alpha > 0);
+          if (confettiParticles.length > 0) {
+            confettiAnimId = requestAnimationFrame(renderConfetti);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiAnimId = null;
+          }
+        };
+        confettiAnimId = requestAnimationFrame(renderConfetti);
+      }
+    }
+
+    // ==========================================
+    // 5. Web Audio API 합성 효과음
+    // ==========================================
+    let audioCtx = null;
+    function toggleMute() {
+      isMuted = !isMuted;
+      const btn = document.getElementById('mute-btn');
+      if (btn) btn.textContent = isMuted ? '🔇' : '🔊';
+    }
+
+    function playSound(type) {
+      if (isMuted) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+
+        const playTone = (freq, startTime, duration, wave = 'sine', gainVal = 0.25) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(gainVal, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + duration);
+        };
+
+        if (type === 'correct') {
+          playTone(523.25, now, 0.14, 'triangle', 0.3);
+          playTone(659.25, now + 0.08, 0.14, 'triangle', 0.3);
+          playTone(783.99, now + 0.16, 0.28, 'triangle', 0.35);
+        } else if (type === 'pass') {
+          playTone(311.13, now, 0.14, 'sine', 0.22);
+          playTone(261.63, now + 0.1, 0.22, 'sine', 0.22);
+        } else if (type === 'tick') {
+          playTone(880, now, 0.06, 'sine', 0.14);
+        } else if (type === 'timeup') {
+          playTone(220, now, 0.35, 'sawtooth', 0.26);
+          playTone(196, now + 0.35, 0.55, 'sawtooth', 0.28);
+        } else if (type === 'fanfare') {
+          playTone(523.25, now, 0.15, 'triangle', 0.3);
+          playTone(659.25, now + 0.12, 0.15, 'triangle', 0.3);
+          playTone(783.99, now + 0.24, 0.15, 'triangle', 0.32);
+          playTone(1046.50, now + 0.36, 0.45, 'triangle', 0.38);
+        }
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 6. 커스텀 다이얼로그 & 팀 이름 수정
+    // ==========================================
+    function showAlertDialog(title, message) {
+      const dialog = document.getElementById('custom-dialog');
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-message').textContent = message;
+      const btnBox = document.getElementById('dialog-buttons');
+      btnBox.innerHTML = `
+        <button onclick="closeDialog()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition">확인</button>
+      `;
+      dialog.classList.remove('hidden');
+    }
+
+    function showConfirmDialog(title, message, onConfirm) {
+      const dialog = document.getElementById('custom-dialog');
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-message').textContent = message;
+      const btnBox = document.getElementById('dialog-buttons');
+      btnBox.innerHTML = `
+        <button onclick="closeDialog()" class="flex-1 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">취소</button>
+        <button id="dialog-confirm-btn" class="flex-1 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-black transition">확인</button>
+      `;
+      document.getElementById('dialog-confirm-btn').onclick = () => {
+        closeDialog();
+        onConfirm();
+      };
+      dialog.classList.remove('hidden');
+    }
+
+    function closeDialog() {
+      document.getElementById('custom-dialog').classList.add('hidden');
+    }
+
+    let editingTeamId = null;
+    function openEditTeamModal(e, teamId) {
+      e.stopPropagation();
+      editingTeamId = teamId;
+      const input = document.getElementById('team-name-input');
+      input.value = teams[teamId].name;
+      document.getElementById('edit-team-modal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeEditTeamModal() {
+      document.getElementById('edit-team-modal').classList.add('hidden');
+      editingTeamId = null;
+    }
+
+    function saveTeamName() {
+      if (editingTeamId === null) return;
+      const val = document.getElementById('team-name-input').value.trim();
+      if (val) teams[editingTeamId].name = val;
+      closeEditTeamModal();
+      render();
+    }
+
+    // ==========================================
+    // 7. 화면 모드 전환 & 게임 진행 로직
+    // ==========================================
+    // 팀 클릭 시 바로 문제가 보이지 않고 '준비 단계(READY)'로 이동
+    function selectTeamAndPrepare(teamId) {
+      activeTeamId = teamId;
+      roundEarnedScore = 0;
+      roundEarnedPasses = 0;
+
+      if (nextUnplayedWordIndex > QUIZ_DATA.length) {
+        nextUnplayedWordIndex = 1;
+      }
+      currentWordIndex = nextUnplayedWordIndex;
+
+      resetTimer();
+      screenMode = 'READY';
+      render();
+    }
+
+    // 준비 단계에서 '게임 시작!' 클릭 시 문제 공개 + 타이머 자동 시작
+    function startGameFromReady() {
+      screenMode = 'GAME';
+      launchConfetti(35);
+      render();
+      toggleTimer();
+    }
+
+    function returnToTeamSelect() {
+      stopTimer();
+      nextUnplayedWordIndex = currentWordIndex;
+      if (screenMode === 'GAME' && (roundEarnedScore > 0 || roundEarnedPasses > 0)) {
+        teams[activeTeamId].status = "진행완료";
+      }
+      screenMode = 'COVER';
+      render();
+    }
+
+    function finishTeamRound() {
+      stopTimer();
+      teams[activeTeamId].status = "완료";
+      nextUnplayedWordIndex = currentWordIndex <= QUIZ_DATA.length ? currentWordIndex : 1;
+      screenMode = 'ROUND_END';
+      launchConfetti(45);
+      render();
+    }
+
+    function showFinalAwards() {
+      stopTimer();
+      screenMode = 'AWARDS';
+      playSound('fanfare');
+      launchConfetti(100);
+      render();
+    }
+
+    function confirmResetScores() {
+      showConfirmDialog(
+        "점수 및 진행 초기화",
+        "4개 팀의 모든 점수와 진행 상태, 제시어 순서를 01번부터 초기화하시겠습니까?",
+        () => {
+          teams.forEach((t) => {
+            t.score = 0;
+            t.passes = 0;
+            t.status = "대기중";
+          });
+          nextUnplayedWordIndex = 1;
+          currentWordIndex = 1;
+          roundEarnedScore = 0;
+          roundEarnedPasses = 0;
+          resetTimer();
+          screenMode = 'COVER';
+          render();
+        }
+      );
+    }
+
+    function recordCorrect() {
+      if (screenMode !== 'GAME') return;
+      playSound('correct');
+      launchConfetti(26);
+      teams[activeTeamId].score += 1;
+      roundEarnedScore += 1;
+      advanceWordAfterAction();
+    }
+
+    function recordPass() {
+      if (screenMode !== 'GAME') return;
+      playSound('pass');
+      teams[activeTeamId].passes += 1;
+      roundEarnedPasses += 1;
+      advanceWordAfterAction();
+    }
+
+    function advanceWordAfterAction() {
+      if (currentWordIndex < QUIZ_DATA.length) {
+        currentWordIndex++;
+        nextUnplayedWordIndex = currentWordIndex;
+        render();
+      } else {
+        currentWordIndex = 1;
+        nextUnplayedWordIndex = 1;
+        finishTeamRound();
+      }
+    }
+
+    function nextSlide() {
+      if (screenMode !== 'GAME') return;
+      if (currentWordIndex < QUIZ_DATA.length) {
+        currentWordIndex++;
+        nextUnplayedWordIndex = currentWordIndex;
+        render();
+      }
+    }
+
+    function prevSlide() {
+      if (screenMode !== 'GAME') return;
+      if (currentWordIndex > 1) {
+        currentWordIndex--;
+        nextUnplayedWordIndex = currentWordIndex;
+        render();
+      }
+    }
+
+    // ==========================================
+    // 8. 타이머 제어 (60초 / 90초 / 3분)
+    // ==========================================
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isTimerRunning = false;
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      const display = document.getElementById('timer-display');
+      if (!display) return;
+      display.textContent = `${mins}:${secs}`;
+
+      if (remainingSeconds <= 5 && remainingSeconds > 0) {
+        display.className = "font-num text-2xl sm:text-3xl font-black text-rose-500 tracking-tight cursor-pointer animate-pulse";
+      } else if (remainingSeconds === 0) {
+        display.className = "font-num text-2xl sm:text-3xl font-black text-rose-500 tracking-tight cursor-pointer";
+      } else {
+        display.className = "font-num text-2xl sm:text-3xl font-black text-amber-400 tracking-tight cursor-pointer";
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (isTimerRunning) {
+        stopTimer();
+        btn.textContent = "계속";
+        btn.className = "px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-95 text-white text-sm sm:text-base font-black transition shadow-sm";
+      } else {
+        if (remainingSeconds <= 0) {
+          remainingSeconds = defaultDuration;
+          updateTimerDisplay();
+        }
+        isTimerRunning = true;
+        btn.textContent = "정지";
+        btn.className = "px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white text-sm sm:text-base font-black transition shadow-sm";
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerDisplay();
+            if (remainingSeconds <= 5 && remainingSeconds > 0) {
+              playSound('tick');
+            } else if (remainingSeconds === 0) {
+              stopTimer();
+              btn.textContent = "시작";
+              btn.className = "px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-sm sm:text-base font-black transition shadow-sm";
+              playSound('timeup');
+              finishTeamRound();
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function setTimer(seconds) {
+      stopTimer();
+      defaultDuration = seconds;
+      remainingSeconds = seconds;
+
+      [60, 90, 180].forEach(sec => {
+        const presetBtn = document.getElementById(`preset-${sec}`);
+        if (!presetBtn) return;
+        presetBtn.className = sec === seconds
+          ? "px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-bold transition"
+          : "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-xs sm:text-sm font-bold transition";
+      });
+
+      const btn = document.getElementById('timer-toggle-btn');
+      if (btn) {
+        btn.textContent = "시작";
+        btn.className = "px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-sm sm:text-base font-black transition shadow-sm";
+      }
+      updateTimerDisplay();
+      if (screenMode === 'READY') render();
+    }
+
+    function resetTimer() {
+      setTimer(defaultDuration);
+    }
+
+    // ==========================================
+    // 9. 메인 UI 렌더링
+    // ==========================================
+    function render() {
+      const appShell = document.getElementById('app-shell');
+      const timerPanel = document.getElementById('timer-panel');
+      const actionPanel = document.getElementById('action-panel');
+      const navPrev = document.getElementById('nav-prev');
+      const navNext = document.getElementById('nav-next');
+      const stage = document.getElementById('slide-stage');
+
+      const isGame = screenMode === 'GAME';
+      appShell.classList.toggle('game-active', isGame);
+      timerPanel.classList.toggle('hidden', !isGame);
+      actionPanel.classList.toggle('hidden', !isGame);
+      navPrev.classList.toggle('hidden', !isGame);
+      navNext.classList.toggle('hidden', !isGame);
+
+      if (screenMode === 'COVER') {
+        const nextNumStr = String(nextUnplayedWordIndex).padStart(2, '0');
+        const fsActive = isFullscreenActive();
+        const teamCardsHtml = teams.map(t => {
+          const isDone = t.status !== '대기중';
+          const statusBadge = isDone
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-xs sm:text-sm font-bold shrink-0">${t.status}</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30 text-xs sm:text-sm font-bold shrink-0">대기중</span>`;
+
+          return `
+            <div onclick="selectTeamAndPrepare(${t.id})" role="button" tabindex="0" class="team-card group relative bg-slate-900/90 hover:bg-slate-800/95 border border-amber-400/35 hover:border-amber-400 rounded-2xl lg:rounded-3xl text-left transition cursor-pointer active:scale-95 shadow-lg flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="team-name-text font-black text-white group-hover:text-amber-300 truncate">${t.name}</span>
+                  <button onclick="openEditTeamModal(event, ${t.id})" title="팀 이름 수정" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-300 hover:bg-slate-700/70 transition text-xs sm:text-sm shrink-0">
+                    ✏️
+                  </button>
+                </div>
+                ${statusBadge}
+              </div>
+
+              <div class="flex items-end justify-between border-t border-slate-800 pt-3">
+                <div>
+                  <p class="text-[11px] sm:text-xs text-slate-400 font-bold mb-1">현재 점수</p>
+                  <p class="team-score-text font-num font-black text-amber-400">${t.score}<span class="text-sm sm:text-lg font-bold text-amber-200/80 ml-0.5">점</span></p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[11px] sm:text-xs text-slate-500 font-bold">패스 ${t.passes}회</p>
+                  <span class="inline-block mt-1 text-xs sm:text-sm font-black text-amber-300 group-hover:translate-x-0.5 transition">도전하기 →</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        stage.innerHTML = `
+          <div class="slide-enter cover-shell">
+            <div class="gala-card cover-card rounded-3xl text-center">
+              <div>
+                <div class="inline-flex items-center gap-2 px-4 sm:px-6 py-1.5 rounded-full bg-amber-500/15 text-amber-300 font-extrabold text-xs sm:text-sm lg:text-base tracking-widest mb-3 border border-amber-400/35">
+                  <span>🥂 ADIEU 2026 · GALA NIGHT 🏆</span>
+                </div>
+
+                <p class="cover-subtitle text-amber-200 font-black tracking-tight mb-1">
+                  2026 미래교실사업본부 송년회
+                </p>
+                <h1 class="cover-title font-black tracking-tight mb-2.5 text-white">
+                  몸으로 말해요 <span class="gold-gradient-text">퀴즈 120</span>
+                </h1>
+                <p class="cover-desc text-slate-300">
+                  도전할 팀을 선택하면 <strong class="text-amber-300 font-num">${nextNumStr}번</strong> 제시어부터 준비합니다 · <button onclick="toggleListModal(true)" class="underline text-amber-300/90 hover:text-amber-200 font-bold">전체 목록(120)</button>
+                </p>
+              </div>
+
+              <!-- 4개 팀 선택 그리드 -->
+              <div class="team-grid">
+                ${teamCardsHtml}
+              </div>
+
+              <!-- 하단 버튼 영역 (전체화면 / 최종 순위 / 초기화) -->
+              <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 pt-1">
+                <button onclick="showFinalAwards()" class="px-7 sm:px-10 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-110 active:scale-95 text-slate-950 text-sm sm:text-lg font-black shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+                  <span>🏆 최종 순위 발표</span>
+                </button>
+                <button onclick="toggleFullscreen()" data-type="text" class="fs-toggle-btn px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/35 text-amber-200 hover:text-amber-100 text-xs sm:text-base font-bold transition active:scale-95">
+                  ${fsActive ? '✕ 전체화면 해제' : '⛶ 전체화면'}
+                </button>
+                <button onclick="confirmResetScores()" class="px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white text-xs sm:text-base font-bold transition active:scale-95">
+                  점수 초기화
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (screenMode === 'READY') {
+        const activeTeam = teams[activeTeamId];
+        const nextNumStr = String(currentWordIndex).padStart(2, '0');
+        const durationBtnClass = (sec) => defaultDuration === sec
+          ? "px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-sm sm:text-base transition shadow-md"
+          : "px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-bold text-sm sm:text-base transition";
+
+        stage.innerHTML = `
+          <div class="slide-enter w-full h-full flex flex-col items-center justify-center p-4 sm:p-8 text-center overflow-y-auto">
+            <div class="gala-card result-card rounded-3xl my-auto">
+              <span class="inline-block px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-300 font-bold text-xs sm:text-sm lg:text-base tracking-wider mb-4 border border-amber-400/35">
+                🚦 도전 준비 · ${nextNumStr}번 제시어부터
+              </span>
+              <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white mb-3">
+                <span class="gold-gradient-text">${activeTeam.name}</span> 준비되셨나요?
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-lg mb-7">
+                시작 버튼을 누르면 제시어가 공개되고 타이머가 바로 출발합니다!
+              </p>
+
+              <!-- 시작 전 제한시간 선택 -->
+              <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-slate-950/90 p-2 rounded-2xl border border-amber-400/25 mb-8">
+                <button onclick="setTimer(60)" class="${durationBtnClass(60)}">60초</button>
+                <button onclick="setTimer(90)" class="${durationBtnClass(90)}">90초</button>
+                <button onclick="setTimer(180)" class="${durationBtnClass(180)}">3분</button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="startGameFromReady()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:brightness-110 active:scale-95 text-slate-950 text-lg sm:text-2xl font-black shadow-lg shadow-amber-500/25 transition">
+                  🚀 게임 시작!
+                </button>
+                <button onclick="returnToTeamSelect()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-base sm:text-lg font-bold transition active:scale-95">
+                  ← 팀 다시 선택
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (screenMode === 'GAME') {
+        const activeTeam = teams[activeTeamId];
+        document.getElementById('active-team-badge').textContent = `🏆 ${activeTeam.name} · ${activeTeam.score}점`;
+        document.getElementById('correct-count').textContent = activeTeam.score;
+        document.getElementById('pass-count').textContent = activeTeam.passes;
+
+        navPrev.style.visibility = currentWordIndex <= 1 ? 'hidden' : 'visible';
+        navNext.style.visibility = currentWordIndex >= QUIZ_DATA.length ? 'hidden' : 'visible';
+
+        const item = QUIZ_DATA[currentWordIndex - 1];
+        const formattedNum = String(item.id).padStart(2, '0');
+
+        const len = item.word.length;
+        let wordSizeClass = 'word-short';
+        if (len >= 9) wordSizeClass = 'word-long';
+        else if (len >= 6) wordSizeClass = 'word-medium';
+
+        stage.innerHTML = `
+          <div class="slide-enter w-full h-full flex flex-col justify-between p-3 sm:p-5 lg:p-6">
+            <div class="w-full max-w-[1520px] mx-auto flex items-center justify-between gap-2">
+              <button onclick="toggleListModal(true)" title="전체 제시어 목록 보기 (L)" class="inline-flex items-center gap-1.5 px-4 py-1.5 sm:px-5 sm:py-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/35 text-amber-200 transition active:scale-95 shadow-md">
+                <span class="font-num text-xl sm:text-2xl lg:text-3xl font-black text-white">${formattedNum}</span>
+                <span class="font-num text-xs sm:text-sm lg:text-base font-bold text-slate-400">/ 120</span>
+              </button>
+              <button onclick="finishTeamRound()" class="px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/30 text-amber-300 text-xs sm:text-sm lg:text-base font-bold transition active:scale-95">
+                턴 종료
+              </button>
+            </div>
+
+            <div class="flex-1 min-h-0 flex items-center justify-center px-3 sm:px-10 lg:px-14 my-2 sm:my-3">
+              <div class="gala-card word-stage-card rounded-3xl flex items-center justify-center text-center relative overflow-hidden">
+                <div class="absolute top-3.5 left-5 text-amber-400/25 text-xs sm:text-sm font-num font-bold tracking-widest">2026 YEAR-END PARTY</div>
+                <div class="absolute bottom-3.5 right-5 text-amber-400/25 text-xs sm:text-sm font-bold tracking-widest">미래교실사업본부</div>
+                <h2 class="${wordSizeClass} font-black text-white tracking-tight leading-tight break-keep drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+                  ${item.word}
+                </h2>
+              </div>
+            </div>
+
+            <div class="h-1"></div>
+          </div>
+        `;
+      } else if (screenMode === 'ROUND_END') {
+        const activeTeam = teams[activeTeamId];
+        stage.innerHTML = `
+          <div class="slide-enter w-full h-full flex flex-col items-center justify-center p-4 sm:p-8 text-center overflow-y-auto">
+            <div class="gala-card result-card rounded-3xl my-auto">
+              <span class="inline-block px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-300 font-bold text-xs sm:text-sm lg:text-base tracking-wider mb-4 border border-amber-400/35">
+                ⏱️ 라운드 종료
+              </span>
+              <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white mb-3">
+                <span class="gold-gradient-text">${activeTeam.name}</span> 도전 완료!
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-lg mb-7">
+                수고하셨습니다! 누적 점수가 기록되었습니다.
+              </p>
+
+              <div class="inline-flex items-center gap-6 sm:gap-12 bg-slate-950/90 px-8 sm:px-14 py-5 sm:py-7 rounded-3xl border border-amber-400/30 mb-8 shadow-xl">
+                <div class="text-center">
+                  <p class="text-amber-300/80 text-xs sm:text-sm font-bold mb-1">이번 턴 획득</p>
+                  <p class="font-num text-3xl sm:text-5xl font-black text-amber-400">+${roundEarnedScore}점</p>
+                </div>
+                <div class="w-px h-12 sm:h-16 bg-slate-800"></div>
+                <div class="text-center">
+                  <p class="text-slate-300 text-xs sm:text-sm font-bold mb-1">${activeTeam.name} 총점</p>
+                  <p class="font-num text-3xl sm:text-5xl font-black text-white">${activeTeam.score}점</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="returnToTeamSelect()" class="w-full sm:w-auto px-9 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:brightness-110 active:scale-95 text-slate-950 text-lg sm:text-xl font-black shadow-lg transition">
+                  다음 팀 선택 (첫 화면으로)
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (screenMode === 'AWARDS') {
+        const sortedTeams = [...teams].sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return a.passes - b.passes;
+        });
+
+        const medals = ['🥇 1위', '🥈 2위', '🥉 3위', '🎖️ 4위'];
+        const rankRows = sortedTeams.map((t, idx) => {
+          const isFirst = idx === 0;
+          const rowStyle = isFirst
+            ? "bg-gradient-to-r from-amber-500/25 via-yellow-500/20 to-amber-500/25 border-amber-400 shadow-lg shadow-amber-500/10"
+            : "bg-slate-900/90 border-slate-800";
+          const scoreColor = isFirst ? "text-amber-300" : "text-white";
+
+          return `
+            <div class="flex items-center justify-between px-5 py-4 sm:px-8 sm:py-5 rounded-2xl border ${rowStyle}">
+              <div class="flex items-center gap-3 sm:gap-5">
+                <span class="text-base sm:text-2xl font-black ${isFirst ? 'text-amber-300' : 'text-slate-300'}">${medals[idx]}</span>
+                <span class="text-lg sm:text-3xl font-black text-white">${t.name}</span>
+              </div>
+              <div class="flex items-center gap-4 sm:gap-8">
+                <span class="text-xs sm:text-base text-slate-400 font-bold">패스 ${t.passes}회</span>
+                <span class="font-num text-2xl sm:text-4xl font-black ${scoreColor}">${t.score}점</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        stage.innerHTML = `
+          <div class="slide-enter w-full h-full overflow-y-auto flex flex-col items-center justify-center p-4 sm:p-8">
+            <div class="gala-card awards-card rounded-3xl text-center my-auto">
+              <span class="inline-block px-4 sm:px-5 py-1.5 rounded-full bg-amber-500/15 text-amber-300 font-bold text-xs sm:text-sm lg:text-base tracking-wider mb-3 border border-amber-400/35">
+                🥂 2026 미래교실사업본부 송년회 🏆
+              </span>
+              <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black gold-gradient-text mb-2">
+                최종 순위 발표
+              </h2>
+              <p class="text-slate-300 text-xs sm:text-lg mb-7">
+                한 해 동안 고생 많으셨습니다! 2027년에도 함께 빛납시다 ✨
+              </p>
+
+              <div class="flex flex-col gap-3 sm:gap-4 mb-8 text-left">
+                ${rankRows}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="returnToTeamSelect()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:brightness-110 active:scale-95 text-slate-950 text-base sm:text-xl font-black shadow-lg transition">
+                  첫 화면으로 돌아가기
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      updateFullscreenButtons();
+    }
+
+    // ==========================================
+    // 10. 진행자용 전체 목록 모달
+    // ==========================================
+    function renderWordList(filterLevel = 'ALL') {
+      const grid = document.getElementById('word-list-grid');
+      const filtered = filterLevel === 'ALL'
+        ? QUIZ_DATA
+        : QUIZ_DATA.filter(item => item.level === filterLevel);
+
+      grid.innerHTML = filtered.map(item => {
+        const formattedNum = String(item.id).padStart(2, '0');
+        let badgeClass = "bg-emerald-500/20 text-emerald-400 border-emerald-500/30";
+        if (item.level === '중') badgeClass = "bg-amber-500/20 text-amber-400 border-amber-500/30";
+        if (item.level === '상') badgeClass = "bg-rose-500/20 text-rose-400 border-rose-500/30";
+
+        const isCurrent = currentWordIndex === item.id;
+        const cardStyle = isCurrent
+          ? "bg-slate-800 border-amber-400 ring-1 ring-amber-400"
+          : "bg-slate-950/70 hover:bg-slate-800 border-slate-800";
+
+        return `
+          <button onclick="selectWordFromList(${item.id})" class="flex items-center justify-between p-3 rounded-2xl border ${cardStyle} transition text-left">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-num text-xs sm:text-sm font-black text-slate-500 w-6 shrink-0">${formattedNum}</span>
+              <span class="font-bold text-slate-100 text-sm sm:text-base truncate">${item.word}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg text-xs font-black border ${badgeClass} shrink-0 ml-1.5">${item.level}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterList(level) {
+      ['ALL', '하', '중', '상'].forEach(lv => {
+        const btn = document.getElementById(`filter-${lv}`);
+        btn.className = lv === level
+          ? "px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs sm:text-sm font-black transition"
+          : "px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs sm:text-sm font-bold transition";
+      });
+      renderWordList(level);
+    }
+
+    function toggleListModal(show) {
+      const modal = document.getElementById('list-modal');
+      if (show) {
+        filterList('ALL');
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function selectWordFromList(id) {
+      toggleListModal(false);
+      currentWordIndex = id;
+      nextUnplayedWordIndex = id;
+      if (screenMode !== 'GAME') {
+        screenMode = 'GAME';
+      }
+      render();
+    }
+
+    // ==========================================
+    // 11. 키보드 & 터치 스와이프 단축키
+    // ==========================================
+    document.addEventListener('keydown', (e) => {
+      const editOpen = !document.getElementById('edit-team-modal').classList.contains('hidden');
+      if (editOpen) {
+        if (e.key === 'Enter') saveTeamName();
+        if (e.key === 'Escape') closeEditTeamModal();
+        return;
+      }
+
+      const listOpen = !document.getElementById('list-modal').classList.contains('hidden');
+      if (e.key === 'Escape' && listOpen) {
+        toggleListModal(false);
+        return;
+      }
+      if (e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        toggleListModal(!listOpen);
+        return;
+      }
+      if (e.key.toLowerCase() === 'f' && !listOpen) {
+        e.preventDefault();
+        toggleFullscreen();
+        return;
+      }
+      if (listOpen) return;
+
+      if (screenMode === 'READY') {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          startGameFromReady();
+        }
+        return;
+      }
+
+      if (screenMode !== 'GAME') return;
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        recordCorrect();
+      } else if (e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        recordPass();
+      } else if (e.key.toLowerCase() === 't') {
+        e.preventDefault();
+        toggleTimer();
+      }
+    });
+
+    let touchStartX = 0;
+    document.getElementById('slide-stage').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.getElementById('slide-stage').addEventListener('touchend', (e) => {
+      if (screenMode !== 'GAME') return;
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 45) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // 초기화 실행
+    initBokeh();
+    updateTimerDisplay();
+    render();
+    setTimeout(() => launchConfetti(50), 250);
+  </script>
+</body>
+</html>
